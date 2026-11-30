@@ -38,8 +38,11 @@ export default defineConfig({
       // #6 (Copilot): every generated route was submitted, including the two
       // that are deliberately out of search. /thanks/ was simultaneously
       // submitted AND marked noindex, which is a contradiction a crawler reads.
+      // /recorded/test/ is a draft the owner shows to friends: noindex, so it stays out too.
       filter: (page) =>
-        !page.includes('/thanks/') && !page.includes('/prework/questionnaire/'),
+        !page.includes('/thanks/') &&
+        !page.includes('/prework/questionnaire/') &&
+        !page.includes('/recorded/test/'),
     }),
   ],
 
