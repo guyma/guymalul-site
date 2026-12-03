@@ -1,38 +1,36 @@
 ---
 /**
- * /recorded/test/ - a DRAFT of the workshop's new sales page, both formats, put up so the owner
- * can send the address to friends and hear what they think. It is not the live sales page:
- * no page links here, it is out of the sitemap and marked noindex, and it comes down (or
- * replaces /recorded/) on his word. The copy's source of truth is guy-hq
+ * WorkshopSales.astro - the one body of the workshop's sales page, for its two addresses:
+ * `lead="zoom"` is the home page, which leads with Zoom, and `lead="recorded"` is /recorded/,
+ * which leads with the recording. What the lead changes: the order of the two cards and which button is the
+ * filled one, the fifth item of the first screen, the price line, the stage tag, the heading of
+ * the two cards, the close, and the phone's buy bar. Everything else is said once, here.
+ * A button that names a price goes to that format; a button that names none goes to the choice
+ * between the two (#two-ways). The copy's source of truth is guy-hq
  * desk/2026-11-26-recorded-page-ori/ (the words as built, the calls in 14-decisions.md).
- * A button that names a price goes to payment; a button that names none goes to the choice
- * between the recording and Zoom (#two-ways).
  */
-import Base from '../../../layouts/Base.astro';
-import SiteHeader from '../../../components/SiteHeader.astro';
-import SiteFooter from '../../../components/SiteFooter.astro';
 import { Image } from 'astro:assets';
-import avatar from '../../../assets/guy.png';
-import teamDana from '../../../assets/team-dana.png';
-import teamRozin from '../../../assets/team-rozin.png';
-import teamEditor from '../../../assets/team-editor.png';
-import data from '../../../data/proof.json';
-import { renderProof } from '../../../lib/proof.mjs';
-import '../../../styles/sales-page.css';
-import '../../../styles/recorded.css';
-import '../../../styles/proof.css';
+import avatar from '../assets/guy.png';
+import teamDana from '../assets/team-dana.png';
+import teamRozin from '../assets/team-rozin.png';
+import teamEditor from '../assets/team-editor.png';
+import data from '../data/proof.json';
+import { renderProof } from '../lib/proof.mjs';
+import '../styles/sales-page.css';
+import '../styles/recorded.css';
+import '../styles/proof.css';
 
+interface Props {
+  lead: 'recorded' | 'zoom';
+}
+const { lead } = Astro.props;
+const zoom = lead === 'zoom';
 const PAY = 'https://pay.sumit.co.il/116dead/176qkez/176nu9g/payment';
-const DATES = 'https://guymalul.co.il/dates/';
-const PREWORK = 'https://guymalul.co.il/prework/';
+const DATES = '/dates/';
+const PREWORK = '/prework/';
 const WA = 'https://wa.me/972559526627?text=' + encodeURIComponent('היי גיא, יש לי שאלה על הסדנה.');
 const { inbox, strip, nums, sheet } = renderProof(data);
 ---
-
-<Base title={"הסדנה | גיא מלול"} analytics={false} noindex>
-<a class="skip" href="#main">דלג לתוכן</a>
-
-  <SiteHeader brandHref="#top" ctaLabel="אני רוצה צוות" ctaHref="#two-ways" />
 
   <svg width="0" height="0" style="position:absolute" aria-hidden="true">
     <defs>
@@ -53,8 +51,8 @@ const { inbox, strip, nums, sheet } = renderProof(data);
         <div class="h-text">
           <p class="eyebrow"><span>בלי רקע טכני, ובלי לרדוף אחרי כל חידוש שרואים&nbsp;ברשתות</span></p>
           <h1><span class="h1-say">להיות הבוס של צוות עובדי AI שמכיר את העסק שלכם&nbsp;מבפנים.</span></h1>
-          <p class="h-lead">בסוף הסדנה אתם לא "יודעים AI", אתם&nbsp;מנהלים.</p>
-          <p class="h-sub">אני מלמד אתכם לדבר בשפה של הבינה המלאכותית, כדי שתוכלו לפתור כל בעיה ולהפוך כל רעיון&nbsp;למציאות!</p>
+          <p class="h-lead">בסוף הסדנה אתם לא יודעים "להשתמש ב-AI", אתם&nbsp;מנהלים.</p>
+          <p class="h-sub">אני מלמד אתכם לדבר בשפה של ה-AI, כדי לפתור בעיות ולהפוך כל רעיון&nbsp;למציאות!</p>
         </div>
         <div class="h-buy">
           <p class="h-gets-title">מה מקבלים?</p>
@@ -63,12 +61,16 @@ const { inbox, strip, nums, sheet } = renderProof(data);
             <li><span class="yes" aria-hidden="true">✓</span><span>תהליכי עבודה מסודרים, ולא עוד&nbsp;טריק.</span></li>
             <li><span class="yes" aria-hidden="true">✓</span><span>גישה למדריך "המשרד מבפנים", משימות חפיפה לצוות כדי להתאים אותו&nbsp;אליכם.</span></li>
             <li><span class="yes" aria-hidden="true">✓</span><span>קהילה סגורה של&nbsp;מנהלים.</span></li>
-            <li><span class="yes" aria-hidden="true">✓</span><span>14 שיעורים&nbsp;מוקלטים.</span></li>
+            {zoom
+              ? <li><span class="yes" aria-hidden="true">✓</span><span>שלוש שעות ברצף איתי,&nbsp;בזום.</span></li>
+              : <li><span class="yes" aria-hidden="true">✓</span><span>14 שיעורים&nbsp;מוקלטים.</span></li>}
           </ul>
           <div class="cta-row" id="hero-cta">
             <a class="btn" href="#two-ways">אני רוצה צוות משלי</a>
           </div>
-          <p class="h-zoom">בהקלטה 497 ש"ח, או בזום איתי 1,000&nbsp;ש"ח.</p>
+          {zoom
+            ? <p class="h-zoom">בזום איתי 1,000 ש"ח, או בהקלטה 497&nbsp;ש"ח.</p>
+            : <p class="h-zoom">בהקלטה 497 ש"ח, או בזום איתי 1,000&nbsp;ש"ח.</p>}
         </div>
       </div>
     </section>
@@ -92,7 +94,6 @@ const { inbox, strip, nums, sheet } = renderProof(data);
           </div>
         </div>
         <p>בשיעורים אין פומו של "מה יצא השבוע" ו"תראו מה עשיתי בפרומפט אחד".<br>בניתי מסגרת, סדר, תהליכים, ואני מלמד בדיוק את מה שאני עושה בעסק שלי כל&nbsp;יום.</p>
-        <p class="me-link"><a class="body-link" href="https://www.linkedin.com/in/guy-malul-35223a78/" target="_blank" rel="noopener">הפרופיל שלי בלינקדאין</a></p>
       </div>
     </section>
 
@@ -172,7 +173,7 @@ const { inbox, strip, nums, sheet } = renderProof(data);
           </li>
           <li class="card3">
             <span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M17 10.5V7c0-.55-.45-1-1-1H4c-.55 0-1 .45-1 1v10c0 .55.45 1 1 1h12c.55 0 1-.45 1-1v-3.5l4 4v-11l-4 4z"/></svg></span>
-            <p class="stage-tag">בסדנה · בהקלטה או בזום</p>
+            <p class="stage-tag">{zoom ? 'בסדנה · בזום או בהקלטה' : 'בסדנה · בהקלטה או בזום'}</p>
             <h3>לומדים לגייס, ומתקינים את המשרד&nbsp;אצלכם</h3>
             <p>מבינים מה קורה מאחורי הקלעים.<br>מתקינים את המשרד אצלכם, בפרומפט אחד.<br>לומדים איך מגייסים עובד&nbsp;חדש.</p>
           </li>
@@ -257,10 +258,11 @@ const { inbox, strip, nums, sheet } = renderProof(data);
           </ul>
         </div>
 
-        <h3 class="sub-h" id="two-ways">סדנה בהקלטה, או סדנה&nbsp;בזום?</h3>
+        <h3 class="sub-h" id="two-ways">{zoom ? <Fragment>סדנה בזום, או סדנה&nbsp;בהקלטה?</Fragment> : <Fragment>סדנה בהקלטה, או סדנה&nbsp;בזום?</Fragment>}</h3>
         <p>בשתיהן אותה הכנה, אותו "משרד", אותן תשע משימות ואותה קבוצת בוגרים. ההבדל העיקרי הוא איך עוברים את הסדנה&nbsp;עצמה.</p>
         <div class="ways">
-          <div class="way way-rec">
+          {(zoom ? ['zoom', 'rec'] : ['rec', 'zoom']).map((way) => way === 'rec' ? (
+          <div class:list={['way', 'way-rec', { lead: !zoom }]}>
             <p class="way-title">בהקלטה · 497&nbsp;ש"ח</p>
             <ul>
               <li>מתחילים היום, בלי לחכות למועד&nbsp;הבא.</li>
@@ -268,9 +270,10 @@ const { inbox, strip, nums, sheet } = renderProof(data);
               <li>14 שיעורים, בערך שעתיים, ועוד סרטונים של שאלות ותשובות מסדנאות&nbsp;אחרות.</li>
               <li>גישה לשיעורים ולמשימות למשך 60&nbsp;יום.</li>
             </ul>
-            <div class="cta-row buy-row"><a class="btn" href={PAY}>אני רוצה את ההקלטה · 497&nbsp;ש"ח</a></div>
+            <div class="cta-row buy-row"><a class:list={['btn', { 'btn-alt': zoom }]} href={PAY}>אני רוצה את ההקלטה · 497&nbsp;ש"ח</a></div>
           </div>
-          <div class="way way-zoom">
+          ) : (
+          <div class:list={['way', 'way-zoom', { lead: zoom }]}>
             <p class="way-title">בזום · 1,000&nbsp;ש"ח</p>
             <ul>
               <li>שלוש שעות ברצף&nbsp;איתי.</li>
@@ -279,8 +282,9 @@ const { inbox, strip, nums, sheet } = renderProof(data);
               <li>מפגש אינטימי עד חמישה משתתפים כדי שיהיה לי זמן&nbsp;לכולם.</li>
               <li>ובצ'אט של הזום עונה לכם גם מאיה, עוזרת ה-AI&nbsp;שלי.</li>
             </ul>
-            <div class="cta-row"><a class="btn btn-alt" href={DATES}>לבחור מועד בזום · 1,000&nbsp;ש"ח</a></div>
+            <div class="cta-row"><a class:list={['btn', { 'btn-alt': !zoom }]} href={DATES}>לבחור מועד בזום · 1,000&nbsp;ש"ח</a></div>
           </div>
+          ))}
         </div>
 
         <div class="needs">
@@ -395,11 +399,23 @@ const { inbox, strip, nums, sheet } = renderProof(data);
           <p class="lead">ואפשר לקבל משרד שלם, לעשות לו חפיפה, ולהיות הבוס&nbsp;שלו.</p>
         </div>
         <div class="act">
+          {zoom ? (
+          <Fragment>
+          <div class="cta-row">
+            <a class="btn" href={DATES}>לבחור מועד בזום · 1,000&nbsp;ש"ח</a>
+          </div>
+          <p class="after">שלוש שעות ברצף איתי, עד חמישה&nbsp;משתתפים.</p>
+          <p class="soft-line">או בהקלטה, בקצב שלכם: <a class="body-link" href={PAY}>אני רוצה את ההקלטה · 497 ש"ח</a></p>
+          </Fragment>
+          ) : (
+          <Fragment>
           <div class="cta-row">
             <a class="btn" href={PAY}>אני רוצה צוות משלי · 497&nbsp;ש"ח</a>
           </div>
           <p class="after">בהקלטה, תשלום חד פעמי, והלינק אצלכם במייל תוך כמה&nbsp;דקות.</p>
           <p class="soft-line">או בזום, איתי: <a class="body-link" href={DATES}>לבחור מועד · 1,000 ש"ח</a></p>
+          </Fragment>
+          )}
           <p class="soft-line">רוצים לשאול משהו קודם? <a class="body-link" href={WA}>אפשר לכתוב לי</a></p>
         </div>
       </div>
@@ -408,29 +424,33 @@ const { inbox, strip, nums, sheet } = renderProof(data);
   </main>
 
   <div class="buybar" id="buybar" hidden>
-    <span class="bb-text"><b>הסדנה</b> בהקלטה או בזום</span>
+    <span class="bb-text"><b>הסדנה</b> {zoom ? 'בזום או בהקלטה' : 'בהקלטה או בזום'}</span>
     <a class="btn" href="#two-ways">אני רוצה צוות</a>
   </div>
 
-  <SiteFooter />
-</Base>
-
 <script>
-  import '../../../scripts/proof.js';
+  import '../scripts/proof.js';
 </script>
 
 <script is:inline>
   // The phone's buy bar shows once the first button has left the screen, and steps aside
-  // wherever another buy button or the page's end is already in view.
+  // wherever another buy button or the page's end is already in view. It also waits while the
+  // cookie notice is open: both sit at the bottom of a phone, and the notice would cover it.
   (function () {
     var bar = document.getElementById('buybar');
     if (!bar || !('IntersectionObserver' in window)) return;
     var seen = new Set();
     var targets = [document.getElementById('hero-cta'), document.querySelector('#office .cta-row'), document.querySelector('.proof-cta'), document.querySelector('.ways'), document.getElementById('final')];
+    function noticeOpen() {
+      var notice = document.querySelector('.ga-bar');
+      return !!notice && !notice.hidden;
+    }
     function paint() {
-      bar.hidden = seen.size > 0 || scrollY < 200;
+      bar.hidden = seen.size > 0 || scrollY < 200 || noticeOpen();
       document.documentElement.classList.toggle('bar-on', !bar.hidden);
     }
+    // the notice closes on a click of one of its buttons; repaint once that click has been handled
+    addEventListener('click', function () { setTimeout(paint, 0); });
     var io = new IntersectionObserver(function (entries) {
       entries.forEach(function (e) { if (e.isIntersecting) seen.add(e.target); else seen.delete(e.target); });
       paint();
@@ -456,7 +476,8 @@ const { inbox, strip, nums, sheet } = renderProof(data);
   .rec-new .h-zoom { font-size: .92rem; color: var(--muted); margin: .5rem 0 0; }
   @media (max-width: 639px) { .rec-new .hero { padding-top: calc(var(--bar) + 1.1rem); } }
   @media (min-width: 960px) {
-    .rec-new .hero .wrap { display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr); column-gap: 3.5rem; align-items: center; }
+    /* recorded.css still lays the old /recorded/ first screen out in five rows; this one has one */
+    .rec-new .hero .wrap { display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr); grid-template-rows: auto; column-gap: 3.5rem; row-gap: 0; align-items: center; }
     .rec-new .hero h1 { font-size: 3rem; }
     .rec-new .h-buy { margin-top: 0; padding: 1.6rem; border: 1px solid var(--acc-line); border-radius: 16px; background: var(--ground); box-shadow: 0 3px 10px rgba(212, 101, 78, .12); }
     .rec-new .h-buy .btn { display: flex; width: 100%; max-width: none; }
@@ -464,6 +485,12 @@ const { inbox, strip, nums, sheet } = renderProof(data);
     .rec-new #me .wrap, .rec-new #why .wrap, .rec-new #role .wrap, .rec-new #fit .wrap { max-width: 820px; }
     .rec-new #office .wrap { max-width: 980px; }
     .rec-new #price .wrap { display: block; max-width: 900px; }
+    /* recorded.css sets the old /recorded/ price grid by id, which outranks a class rule: give the
+       paragraphs, the offer card and the two cards' buttons their spacing back at the same weight */
+    .rec-new #price .wrap > p { margin: 0 0 1.15rem; }
+    .rec-new #price .wrap > p.refund { margin: .8rem 0 0; }
+    .rec-new #price .offer { margin: 0 0 1.6rem; }
+    .rec-new #price .way .cta-row { margin-top: auto; padding-top: 1rem; align-self: stretch; }
   }
   .rec-new section.tone + section.tone { padding-top: revert-layer; }
   .rec-new .sub-h { color: var(--ink); font-size: 1.35rem; line-height: 1.3; margin: 2.2rem 0 .7rem; text-wrap: balance; scroll-margin-top: calc(var(--bar, 64px) + 1rem); }
@@ -472,7 +499,6 @@ const { inbox, strip, nums, sheet } = renderProof(data);
   .rec-new .me-answer { color: var(--ink); font-weight: 500; font-size: 1.08rem; line-height: 1.55; margin: 0 0 1.2rem; }
   .rec-new .learned-bubble .bubble-p { margin: 0; font-size: .95rem; line-height: 1.5; }
   .rec-new .learned-title { color: var(--ink); font-weight: 700; }
-  .rec-new .me-link { margin: 1rem 0 0; font-size: .95rem; }
 
   /* ---- the team: three in view, and the empty tile of the one the buyer hires ---- */
   .rec-new .team4 i { font-style: normal; font-size: .82rem; color: var(--acc-d); font-weight: 500; }
@@ -511,7 +537,7 @@ const { inbox, strip, nums, sheet } = renderProof(data);
   /* ---- two ways in: the same workshop, each with its own button ---- */
   .rec-new .ways { display: grid; gap: 14px; margin: 1rem 0 1.4rem; }
   .rec-new .way { border: 1px solid var(--line); border-radius: 16px; padding: 1rem 1.1rem 1.2rem; background: #fff; display: flex; flex-direction: column; }
-  .rec-new .way-rec { border-color: var(--acc-line); box-shadow: 0 3px 10px rgba(212, 101, 78, .12); }
+  .rec-new .way.lead { border-color: var(--acc-line); box-shadow: 0 3px 10px rgba(212, 101, 78, .12); }
   .rec-new .way-title { color: var(--ink); font-weight: 700; font-size: 1.15rem; margin: 0 0 .5rem; }
   .rec-new .way ul { margin: 0; padding-inline-start: 1.1rem; display: grid; gap: .35rem; font-size: .97rem; line-height: 1.5; }
   .rec-new .way .cta-row { margin-top: auto; padding-top: 1rem; }
