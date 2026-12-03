@@ -5,28 +5,27 @@
  * while search may index it. The same body serves the home page, where Zoom leads; every word
  * of it is src/components/WorkshopSales.astro, so a change to the page is made there, once.
  * The copy's source of truth is guy-hq desk/2026-11-26-recorded-page-ori/ (the words as built,
- * the calls in 14-decisions.md). The head below (title, description, share card) is this
- * page's own and was not changed with the body.
+ * the calls in 14-decisions.md). The head below (description, share title and text, share
+ * card) is this page's own.
  */
 import Base from '../../layouts/Base.astro';
 import SiteHeader from '../../components/SiteHeader.astro';
 import SiteFooter from '../../components/SiteFooter.astro';
 import WorkshopSales from '../../components/WorkshopSales.astro';
 
-const promise = 'צוות AI שעושה את העבודה שלך, בדרך שלך.';
-const description = promise + ' הסדנה "העובד הראשון שלך", מוקלטת ומחולקת לשיעורים: 497 ש"ח, וגישה ל-60 יום.';
-const shareTitle = 'לצוות שכבר מכיר אותך מסבירים פעם אחת.';
-const shareDescription = 'סדנה מוקלטת, ולא צריך להבין במחשבים. מלמדים את הצוות, כמו עובד חדש, איך כותבים אצלך מיילים, הודעות ופוסטים.';
+const promise = 'להיות הבוס של צוות עובדי AI שמכיר את העסק שלכם מבפנים';
+const description = promise + '. הסדנה המוקלטת: 14 שיעורים, בקצב שלכם, 497 ש"ח וגישה ל-60 יום.';
+const shareDescription = 'משרד שלם עם צוות עובדי AI, כבר בנוי, בתיקייה אחת במחשב שלכם. מתחילים היום, בלי לחכות למועד הבא.';
 ---
 
 <Base
   title={"הסדנה המוקלטת | גיא מלול"}
   description={description}
-  ogImage={"og-recorded-v1.jpg"}
-  ogImageAlt={promise}
-  ogTitle={shareTitle}
+  ogImage={"og-recorded-v2.jpg"}
+  ogImageAlt={promise + '.'}
+  ogTitle={promise}
   ogDescription={shareDescription}
-  twitterTitle={shareTitle}
+  twitterTitle={promise}
   twitterDescription={shareDescription}
   favicon={"/favicon.svg"}
   appleTouchIcon={"/apple-touch-icon.png"}
