@@ -5,8 +5,10 @@
  * which leads with the recording. What the lead changes: the order of the two cards and which button is the
  * filled one, the fifth item of the first screen, the price line, the stage tag, the heading of
  * the two cards, the close, and the phone's buy bar. Everything else is said once, here.
- * A button that names a price goes to that format; a button that names none goes to the choice
- * between the two (#two-ways). The copy's source of truth is guy-hq
+ * A buy button or link that names a format, or closes a line that names it, goes to that format;
+ * one that names none goes to the choice between the two (#two-ways). None of them carries a
+ * price: in the body the prices are said on the first screen and in the two cards' titles, and
+ * /recorded/'s own head states the recording's price once more. The copy's source of truth is guy-hq
  * desk/2026-11-26-recorded-page-ori/ (the words as built, the calls in 14-decisions.md).
  */
 import { Image } from 'astro:assets';
@@ -270,7 +272,7 @@ const { inbox, strip, nums, sheet } = renderProof(data);
               <li>14 שיעורים, בערך שעתיים, ועוד סרטונים של שאלות ותשובות מסדנאות&nbsp;אחרות.</li>
               <li>גישה לשיעורים ולמשימות למשך 60&nbsp;יום.</li>
             </ul>
-            <div class="cta-row buy-row"><a class:list={['btn', { 'btn-alt': zoom }]} href={PAY}>אני רוצה את ההקלטה · 497&nbsp;ש"ח</a></div>
+            <div class="cta-row buy-row"><a class:list={['btn', { 'btn-alt': zoom }]} href={PAY}>אני רוצה את&nbsp;ההקלטה</a></div>
           </div>
           ) : (
           <div class:list={['way', 'way-zoom', { lead: zoom }]}>
@@ -282,7 +284,7 @@ const { inbox, strip, nums, sheet } = renderProof(data);
               <li>מפגש אינטימי עד חמישה משתתפים כדי שיהיה לי זמן&nbsp;לכולם.</li>
               <li>ובצ'אט של הזום עונה לכם גם מאיה, עוזרת ה-AI&nbsp;שלי.</li>
             </ul>
-            <div class="cta-row"><a class:list={['btn', { 'btn-alt': !zoom }]} href={DATES}>לבחור מועד בזום · 1,000&nbsp;ש"ח</a></div>
+            <div class="cta-row"><a class:list={['btn', { 'btn-alt': !zoom }]} href={DATES}>לבחור מועד&nbsp;בזום</a></div>
           </div>
           ))}
         </div>
@@ -402,18 +404,18 @@ const { inbox, strip, nums, sheet } = renderProof(data);
           {zoom ? (
           <Fragment>
           <div class="cta-row">
-            <a class="btn" href={DATES}>לבחור מועד בזום · 1,000&nbsp;ש"ח</a>
+            <a class="btn" href={DATES}>לבחור מועד&nbsp;בזום</a>
           </div>
           <p class="after">שלוש שעות ברצף איתי, עד חמישה&nbsp;משתתפים.</p>
-          <p class="soft-line">או בהקלטה, בקצב שלכם: <a class="body-link" href={PAY}>אני רוצה את ההקלטה · 497 ש"ח</a></p>
+          <p class="soft-line">או בהקלטה, בקצב שלכם: <a class="body-link" href={PAY}>אני רוצה את ההקלטה</a></p>
           </Fragment>
           ) : (
           <Fragment>
           <div class="cta-row">
-            <a class="btn" href={PAY}>אני רוצה צוות משלי · 497&nbsp;ש"ח</a>
+            <a class="btn" href={PAY}>אני רוצה את&nbsp;ההקלטה</a>
           </div>
           <p class="after">בהקלטה, תשלום חד פעמי, והלינק אצלכם במייל תוך כמה&nbsp;דקות.</p>
-          <p class="soft-line">או בזום, איתי: <a class="body-link" href={DATES}>לבחור מועד · 1,000 ש"ח</a></p>
+          <p class="soft-line">או בזום, איתי: <a class="body-link" href={DATES}>לבחור מועד</a></p>
           </Fragment>
           )}
           <p class="soft-line">רוצים לשאול משהו קודם? <a class="body-link" href={WA}>אפשר לכתוב לי</a></p>
