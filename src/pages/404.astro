@@ -1,0 +1,68 @@
+---
+// GitHub Pages serves this at any address that does not exist, so every link and
+// asset here is absolute: a relative one would resolve against the missing path.
+import Base from '../layouts/Base.astro';
+import SiteHeader from '../components/SiteHeader.astro';
+import SiteFooter from '../components/SiteFooter.astro';
+---
+
+<Base title="אין פה עמוד כזה | גיא מלול" favicon="/favicon.svg" appleTouchIcon="/apple-touch-icon.png" noindex>
+  <style is:global>
+    :root {
+      --ground: #ffffff;
+      --ink: #2b1f1c;
+      --body: #6b5a55;
+      --muted: #7d6e69;
+      --line: #eee6e3;
+      --acc: #c0563f;
+      --acc-d: #a84634;
+      --acc-line: #f0c4b8;
+      --font: 'Rubik', system-ui, -apple-system, 'Segoe UI', sans-serif;
+      --bar: 52px;
+      --pad-x: clamp(1.25rem, 5vw, 2rem);
+    }
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    html { -webkit-text-size-adjust: 100%; }
+    body {
+      font-family: var(--font); font-size: 17px; line-height: 1.7;
+      background: var(--ground); color: var(--body);
+      -webkit-font-smoothing: antialiased;
+      min-height: 100vh; display: flex; flex-direction: column;
+    }
+    a { color: var(--acc-d); font-weight: 500; }
+    .brand { color: var(--ink); font-weight: 700; text-decoration: none; font-size: 0.98rem; }
+    .topbar-btn {
+      border: 1px solid var(--acc-line); border-radius: 12px;
+      padding: 0.3rem 0.85rem; font-size: 0.85rem; text-decoration: none; color: var(--acc-d);
+    }
+    main {
+      flex: 1 0 auto; width: 100%; max-width: 660px; margin: 0 auto;
+      display: flex; flex-direction: column; justify-content: center; align-items: flex-start;
+      padding: calc(var(--bar) + 2.6rem) var(--pad-x) 3rem;
+    }
+    h1 {
+      color: var(--ink); font-size: clamp(2.15rem, 5vw, 2.6rem);
+      font-weight: 700; line-height: 1.18; letter-spacing: -0.02em; margin-bottom: 0.75rem;
+    }
+    .lede { font-size: 1.15rem; margin-bottom: 1.9rem; }
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center;
+      min-height: 54px; padding: 0.85rem 2rem; border-radius: 12px;
+      background: var(--acc); color: #fff; font-weight: 700; font-size: 1.02rem; text-decoration: none;
+    }
+    .btn:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; }
+    .ask { margin-top: 1.6rem; }
+    @media (max-width: 480px) { .btn { width: 100%; } }
+  </style>
+
+  <SiteHeader />
+
+  <main>
+    <h1>אין פה עמוד כזה.</h1>
+    <p class="lede">אולי הקישור ישן, ואולי נפלה טעות בכתובת.</p>
+    <a class="btn" href="/">לעמוד הבית</a>
+    <p class="ask">חיפשת משהו מסוים? <a href="https://wa.me/972559526627">אפשר לכתוב לי</a></p>
+  </main>
+
+  <SiteFooter />
+</Base>
